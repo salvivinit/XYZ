@@ -1,10 +1,17 @@
 // Creates the first admin and starter content. Safe to run again: existing records are kept.
+
+import dns from 'node:dns';
+
+
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 import bcrypt from 'bcrypt';
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { Admin, Category, FAQ, Service, SiteSettings } from '../models/index.js';
 import { slugify } from '../utils/http.js';
 import { defaults } from './content.js';
+
 
 const { SEED_ADMIN_EMAIL: email, SEED_ADMIN_PASSWORD: password } = process.env;
 if (!email || !password || password.length < 10) {
