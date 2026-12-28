@@ -62,7 +62,8 @@ app.use(cors({
   allowedHeaders: [
     'Content-Type',
     'Authorization',
-    'X-CSRF-Token'
+    'X-CSRF-Token',
+    'X-Requested-With'
   ]
 }));
 
@@ -88,6 +89,7 @@ app.use(helmet({
 
 app.use(compression());
 
+// BODY PARSING
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(sanitize);
