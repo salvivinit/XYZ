@@ -1,0 +1,10 @@
+node_modules
+.git
+**/node_modules
+.git
+client/dist
+**/.env*
+!server/.env.example
+server/uploads/*
+!server/uploads/.gitkeep
+backups

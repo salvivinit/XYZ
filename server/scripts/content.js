@@ -1,0 +1,61 @@
+const process_ = [
+  { title: 'Discovery', text: 'We learn your product, your buyers and what has and has not worked.' },
+  { title: 'Strategy', text: 'We turn that into angles, hooks and a shot list you can approve.' },
+  { title: 'Content Creation', text: 'Creators film natural, platform-native footage to the brief.' },
+  { title: 'Review', text: 'You comment on cuts and we revise.' },
+  { title: 'Delivery', text: 'You receive final files sized for each placement.' },
+];
+export const defaults = {
+  categories: {
+    portfolio: ['UGC Ads', 'Product Demo', 'Testimonial', 'Unboxing', 'Lifestyle'],
+    blog: ['Strategy', 'Production'],
+    video: ['Vertical', 'Horizontal'],
+  },
+  services: [
+    ['UGC Video Ads', 'Creator-led ads that look at home in the feed and make one clear offer.'],
+    ['Product Demonstration Videos', 'Show how the product works and the problem it solves, without a script that sounds read.'],
+    ['Testimonial Videos', 'Real customers or creators describing their own experience of your product.'],
+    ['Unboxing Videos', 'First-impression footage of packaging, contents and setup.'],
+    ['Lifestyle Content', 'Your product in the everyday moments where people actually use it.'],
+    ['Product Photography', 'Clean catalogue shots and natural in-use stills.'],
+    ['Social Media Advertising Creatives', 'Variations of hooks, formats and lengths built for testing.'],
+    ['Scriptwriting and Creative Strategy', 'Research-backed angles, scripts and briefs before the camera rolls.'],
+  ],
+  benefits: ['Content that feels native to social feeds', 'Several variations to test', 'Clear usage rights agreed up front'],
+  features: ['Creative brief and script', 'Vertical and square edits', 'Captions included'],
+  faqs: [
+    ['General', 'What is UGC advertising?', 'Ads made in the style of user-generated content: filmed casually, spoken plainly and built for social feeds.'],
+    ['Process', 'What do you need from us to start?', 'A product sample, your brand guidelines and the goal of the campaign.'],
+    ['Pricing', 'How is a project priced?', 'By the number of videos, variations, creators and usage rights. Send an inquiry for a quote.'],
+  ],
+  settings: {
+    brand: { name: 'Northframe Studio' },
+    hero: { headline: 'Ads that feel like a friend telling you.', subheading: 'We plan, film and edit creator-style video for brands that sell online.', videoUrl: '', posterUrl: '' },
+    intro: { title: 'A small studio for honest video', text: 'We start with what your buyers care about, then make content that shows it simply.', points: [{ title: 'Mission', text: 'Make advertising people do not mind watching.' }, { title: 'Approach', text: 'Research first, then fast production and testing.' }, { title: 'Why us', text: 'One team from script to final cut.' }] },
+    homeSections: ['intro', 'featured', 'services', 'why', 'stats', 'testimonials', 'process', 'cta'].map((key) => ({ key, enabled: true })),
+    why: [
+      { title: 'Authentic storytelling', text: 'Real voices and specific details instead of slogans.' },
+      { title: 'Creative production', text: 'Lighting, sound and editing that stay out of the way.' },
+      { title: 'Brand-focused content', text: 'Every cut checked against your tone and claims.' },
+      { title: 'Performance-driven advertising', text: 'Hooks and formats built to be tested and improved.' },
+    ],
+    stats: [], // add your real numbers in Admin > Site settings
+    process: process_,
+    cta: { title: 'Have a product worth showing?', text: 'Tell us about it and we will suggest where to start.' },
+    about: [
+      { title: 'Who we are', text: 'Northframe Studio makes creator-style advertising for brands. Replace this text with your own introduction.' },
+      { title: 'Our story', text: 'Tell visitors how the agency began and what you noticed that others missed.' },
+      { title: 'Our mission', text: 'Help brands communicate with the clarity of a good recommendation.' },
+      { title: 'Our vision', text: 'Advertising that earns attention instead of interrupting it.' },
+      { title: 'Creative philosophy', text: 'Specific beats polished. Show the product, the problem and the person.' },
+      { title: 'Our approach to UGC', text: 'We research, script, cast, film, edit and then learn from the results.' },
+      { title: 'Our values', text: 'Honesty about claims, respect for creators and deadlines we can keep.' },
+      { title: 'Why brands trust us', text: 'Add concrete proof here: how you work, who approves what and how rights are handled.' },
+    ],
+    contact: { email: 'hello@example.com', phone: '', address: '', whatsapp: '', mapEmbedUrl: '' },
+    socials: [],
+    nav: [['About', '/about'], ['Services', '/services'], ['Work', '/portfolio'], ['Journal', '/blog'], ['FAQ', '/faq']].map(([label, url]) => ({ label, url })),
+    footer: { text: 'Creator-style video advertising, from script to final cut.' },
+    seo: { title: 'Northframe Studio | UGC advertising agency', description: 'UGC video ads, product demos and testimonial content for brands that sell online.', image: '' },
+  },
+};

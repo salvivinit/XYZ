@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --paper: 247 245 240; --surface: 255 255 255; --ink: 22 20 18; --muted: 101 96 89; --line: 224 219 210; --accent: 190 62 28; }
+.dark { --paper: 17 16 15; --surface: 28 26 24; --ink: 242 238 231; --muted: 165 158 148; --line: 55 51 46; --accent: 255 124 82; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-20 md:py-28; }
+  .h-xl { @apply text-5xl leading-[1.02] sm:text-6xl lg:text-8xl; }
+  .h-lg { @apply text-3xl leading-tight sm:text-5xl; }
+  .eyebrow { @apply mb-4 text-sm font-medium uppercase tracking-widest text-accent; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-accent disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium transition hover:border-ink disabled:opacity-50; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-ink; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .prose-body { @apply leading-8 text-ink/90; }
+  .prose-body h2 { @apply mb-3 mt-10 text-3xl; }
+  .prose-body h3 { @apply mb-2 mt-8 text-2xl; }
+  .prose-body p { @apply mb-5; }
+  .prose-body ul { @apply mb-5 list-disc pl-6; }
+  .prose-body ol { @apply mb-5 list-decimal pl-6; }
+  .prose-body a { @apply text-accent underline; }
+  .prose-body blockquote { @apply my-6 border-l-2 border-accent pl-5 italic; }
+  .prose-body img { @apply my-6 rounded-2xl; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
