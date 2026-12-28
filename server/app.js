@@ -36,21 +36,40 @@ app.set('trust proxy', 1);
 // CORS CONFIGURATION
 const allowedOrigins = [
   'http://localhost:5173',
+
+  // Main Vercel frontend URL
   'https://ugc-agency-frontend1.vercel.app',
+
+  // Actual Vercel deployment URL from runtime logs
+  'https://ugc-agency-frontend1-fzmgzfkjx-salvivinits-projects.vercel.app',
+
+  // Environment-configured frontend URL
   env.clientUrl
-].filter(Boolean);
+]
+  .filter(Boolean)
+  .map(origin => origin.replace(/\/$/, ''));
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin) {
       return callback(null, true);
     }
+
+    const normalizedOrigin = origin.replace(/\/$/, '');
+
+    if (allowedOrigins.includes(normalizedOrigin)) {
+      return callback(null, true);
+    }
+
+    console.error('CORS blocked for origin:', origin);
 
     return callback(
       new Error(`CORS blocked for origin: ${origin}`)
     );
   },
+
   credentials: true,
+
   methods: [
     'GET',
     'POST',
@@ -59,6 +78,7 @@ app.use(cors({
     'DELETE',
     'OPTIONS'
   ],
+
   allowedHeaders: [
     'Content-Type',
     'Authorization',
